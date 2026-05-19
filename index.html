@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>汪辉 | AI4S Algorithm Engineer</title>
+  <meta name="description" content="汪辉 — 专注于AI与生命科学交叉研究的算法工程师，专注于新抗原发现与LNP药物递送系统">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: { DEFAULT: '#0a0a0f', card: '#111118', elevated: '#16161f' },
+            accent: { cyan: '#00d4ff', purple: '#7b2ff7', pink: '#d946ef' },
+            text: { primary: '#e4e4ec', secondary: '#a0a0b0', muted: '#6a6a7a' },
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.7s ease-out forwards',
+            'fade-in': 'fadeIn 0.6s ease-out forwards',
+            blink: 'blink 1s infinite',
+            'scroll-wheel': 'scrollWheel 2s infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#0a0a0f] text-text-primary font-body antialiased overflow-x-hidden">
+
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 py-4 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+      <a href="#hero" class="font-mono text-xl font-semibold text-accent-cyan no-underline hover:[text-shadow:0_0_20px_rgba(0,212,255,0.5)] transition-all">&lt;&gt;</a>
+      <ul id="nav-links" class="hidden md:flex list-none gap-8">
+        <li><a href="#education" class="text-text-secondary no-underline text-sm font-medium hover:text-accent-cyan transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-accent-cyan after:to-accent-purple after:transition-all hover:after:w-full">教育</a></li>
+        <li><a href="#skills" class="text-text-secondary no-underline text-sm font-medium hover:text-accent-cyan transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-accent-cyan after:to-accent-purple after:transition-all hover:after:w-full">技能</a></li>
+        <li><a href="#projects" class="text-text-secondary no-underline text-sm font-medium hover:text-accent-cyan transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-accent-cyan after:to-accent-purple after:transition-all hover:after:w-full">项目</a></li>
+        <li><a href="#gallery" class="text-text-secondary no-underline text-sm font-medium hover:text-accent-cyan transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-accent-cyan after:to-accent-purple after:transition-all hover:after:w-full">影像</a></li>
+        <li><a href="#contact" class="text-text-secondary no-underline text-sm font-medium hover:text-accent-cyan transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-accent-cyan after:to-accent-purple after:transition-all hover:after:w-full">联系</a></li>
+      </ul>
+      <button id="nav-toggle" class="md:hidden flex flex-col gap-1.5 bg-transparent border-none cursor-pointer p-1 z-[1001]" aria-label="菜单">
+        <span class="block w-6 h-0.5 bg-text-primary rounded transition-all origin-center"></span>
+        <span class="block w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+        <span class="block w-6 h-0.5 bg-text-primary rounded transition-all origin-center"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative z-10 min-h-screen flex flex-col items-center justify-center text-center px-6">
+    <div class="max-w-3xl">
+      <div class="mb-8 opacity-0 animate-fade-up" style="animation-delay:0.1s">
+        <div class="relative inline-block">
+          <img src="picture/汪辉.jpg" alt="汪辉" class="w-28 h-28 md:w-36 md:h-36 rounded-full object-cover border-2 border-accent-cyan/30">
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 blur-xl -z-10 scale-110"></div>
+        </div>
+      </div>
+
+      <p class="font-mono text-sm text-accent-cyan mb-4 tracking-wider opacity-0 animate-fade-up" style="animation-delay:0.2s">COMPUTATIONAL BIOLOGY × ARTIFICIAL INTELLIGENCE</p>
+
+      <h1 class="font-heading text-5xl md:text-7xl font-bold mb-6 opacity-0 animate-fade-up" style="animation-delay:0.4s">
+        <span class="bg-gradient-to-r from-accent-cyan to-accent-purple bg-clip-text text-transparent">汪辉</span>
+      </h1>
+
+      <div class="font-mono text-xl md:text-2xl text-text-secondary mb-6 min-h-[2em] opacity-0 animate-fade-up" style="animation-delay:0.6s">
+        <span id="typewriter" class="bg-gradient-to-r from-accent-cyan to-accent-pink bg-clip-text text-transparent"></span>
+        <span class="typewriter-cursor text-accent-cyan animate-blink">|</span>
+      </div>
+
+      <p class="text-lg text-text-secondary max-w-xl mx-auto mb-10 leading-relaxed opacity-0 animate-fade-up" style="animation-delay:0.8s">
+        专注于 <span class="text-accent-cyan font-semibold">AI for Science</span> 的交叉研究，<br class="hidden sm:block">
+        突破<span class="突破<span class="text-accent-purple font-semibold">新抗原发现</spanbr class="hidden sm:block">
+        <span class="text-accent-cyan font-semibold">肿瘤疫苗</span>及<span class="text-accent-purple font-semibold">药物递送</span>系统的性能瓶颈。
+      </p>
+
+      <div class="flex flex-wrap gap-4 justify-center opacity-0 animate-fade-up" style="animation-delay:1s">
+        <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3 rounded-lg font-medium text-sm bg-gradient-to-r from-accent-cyan to-accent-purple text-white shadow-[0_4px_20px_rgba(0,212,255,0.25)] hover:-translate-y-0.5 hover:shadow-[0_6px_30px_rgba(0,212,255,0.4)] transition-all no-underline">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M9 12l2 2 4-4"/></svg>
+          探索研究成果
+        </a>
+      </div>
+
+      <!-- AI4S Keywords Cloud -->
+      <div class="flex flex-wrap justify-center gap-2 mt-10 opacity-0 animate-fade-up" style="animation-delay:1.2s">
+        <span class="px-3 py-1 text-xs rounded-full bg-accent-cyan/8 border border-accent-cyan/20 text-accent-cyan">Protein Design</span>
+        <span class="px-3 py-1 text-xs rounded-full bg-accent-purple/8 border border-accent-purple/20 text-accent-purple">Neoantigen Discovery</span>
+        <span class="px-3 py-1 text-xs rounded-full bg-accent-cyan/8 border border-accent-cyan/20 text-accent-cyan">LNP Design</span>
+        <span class="px-3 py-1 text-xs rounded-full bg-accent-purple/8 border border-accent-purple/20 text-accent-purple">Deep Learning</span>
+        <span class="px-3 py-1 text-xs rounded-full bg-accent-pink/8 border border-accent-pink/20 text-accent-pink">Bioinformatics</span>
+        <span class="px-3 py-1 text-xs rounded-full bg-accent-cyan/8 border border-accent-cyan/20 text-accent-cyan">Molecular Dynamics</span>
+        <span class="px-3 py-1 text-xs rounded-full bg-accent-purple/8 border border-accent-purple/20 text-accent-purple">Drug Delivery</span>
+        <span class="px-3 py-1 text-xs rounded-full bg-accent-pink/8 border border-accent-pink/20 text-accent-pink">Vaccine Design</span>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 flex flex-col items-center gap-2 opacity-0 animate-fade-up" style="animation-delay:1.5s">
+      <div class="w-6 h-10 border-2 border-text-muted rounded-xl flex justify-center pt-2">
+        <div class="w-0.5 h-2 bg-accent-cyan rounded animate-scroll-wheel"></div>
+      </div>
+      <p class="text-[0.7rem] text-text-muted tracking-[0.15em] uppercase">Scroll</p>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="relative z-10 py-24 section-fade">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="section-heading"><span class="section-num">01.</span> 教育背景</h2>
+
+      <div class="relative pl-8 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-0.5 before:bg-gradient-to-b before:from-accent-cyan before:via-accent-purple before:to-transparent">
+        <!-- Master -->
+        <div class="relative pb-10 last:pb-0">
+          <div class="absolute -left-[2.15rem] top-1.5 w-3 h-3 rounded-full border-2 border-accent-cyan bg-bg z-10"></div>
+          <span class="font-mono text-xs text-accent-cyan tracking-wide">2021.09 – 2024.06</span>
+          <h3 class="font-heading text-xl font-semibold mt-1">浙江工业大学</h3>
+          <p class="text-text-secondary mt-1">控制科学与工程 · 硕士</p>
+        </div>
+        <!-- Bachelor -->
+        <div class="relative pb-0">
+          <div class="absolute -left-[2.15rem] top-1.5 w-3 h-3 rounded-full border-2 border-accent-purple bg-bg z-10"></div>
+          <span class="font-mono text-xs text-accent-purple tracking-wide">2017.09 – 2021.06</span>
+          <h3 class="font-heading text-xl font-semibold mt-1">河南大学</h3>
+          <p class="text-text-secondary mt-1">自动化 · 学士</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="relative z-10 py-24 section-fade">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="section-heading"><span class="section-num">02.</span> 核心能力</h2>
+
+      <!-- AI4S Skills -->
+      <div class="mb-14">
+        <h3 class="font-mono text-sm text-accent-cyan mb-6 flex items-center gap-2"><span class="text-text-muted">//</span> AI4S 专业技能</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="skill-card group"><span class="skill-icon">🧬</span><div><h4 class="font-heading font-semibold text-sm">蛋白质结构预测与设计</h4><p class="text-xs text-text-muted mt-1">ESM系列预训练 · 结构序列谱 · 超快形状搜索</p></div></div>
+          <div class="skill-card group"><span class="skill-icon">🦠</span><div><h4 class="font-heading font-semibold text-sm">新抗原发现与疫苗设计</h4><p class="text-xs text-text-muted mt-1">MHC结合预测 · 免疫原性评估 · 湿实验协同</p></div></div>
+          <div class="skill-card group"><span class="skill-icon">💊</span><div><h4 class="font-heading font-semibold text-sm">LNP药物递送系统</h4><p class="text-xs text-text-muted mt-1">Uni-mol · 结合口袋预测 · STING激动佐剂</p></div></div>
+          <div class="skill-card group"><span class="skill-icon">📊</span><div><h4 class="font-heading font-semibold text-sm">生物信息学分析</h4><p class="text-xs text-text-muted mt-1">NGS数据处理 · 序列比对 · 分子动力学模拟</p></div></div>
+          <div class="skill-card group"><span class="skill-icon">🤖</span><div><h4 class="font-heading font-semibold text-sm">深度学习与模型架构</h4><p class="text-xs text-text-muted mt-1">PyTorch · Transformer · GNN · 预训练微调</p></div></div>
+          <div class="skill-card group"><span class="skill-icon">🔬</span><div><h4 class="font-heading font-semibold text-sm">小分子与抗体设计</h4><p class="text-xs text-text-muted mt-1">分子对接 · 虚拟筛选 · 抗体质量评估</p></div></div>
+        </div>
+      </div>
+
+      <!-- Engineering Skills -->
+      <div>
+        <h3 class="font-mono text-sm text-accent-purple mb-6 flex items-center gap-2"><span class="text-text-muted">//</span> Tech Stack</h3>
+        <div class="flex flex-wrap gap-3">
+          <span class="tag-item">Python</span>
+          <span class="tag-item">PyTorch</span>
+          <span class="tag-item">R</span>
+          <span class="tag-item">C++</span>
+          <span class="tag-item">Bash / Shell</span>
+          <span class="tag-item">SQL</span>
+          <span class="tag-item">Docker</span>
+          <span class="tag-item">Kubernetes</span>
+          <span class="tag-item">Git</span>
+          <span class="tag-item">Linux / HPC</span>
+          <span class="tag-item">FAISS</span>
+          <span class="tag-item">RDKit</span>
+          <span class="tag-item">Biopython</span>
+          <span class="tag-item">ESM / Uni-mol</span>
+          <span class="tag-item">REST API</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="relative z-10 py-24 section-fade">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="section-heading"><span class="section-num">03.</span> 项目经验</h2>
+
+      <div class="flex flex-wrap gap-2 mb-10">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="vaccine">肿瘤疫苗</button>
+        <button class="filter-btn" data-filter="lnp">LNP递送</button>
+        <button class="filter-btn" data-filter="pretrain">预训练</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
+        <!-- Project cards are rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Modal -->
+  <div id="project-modal" class="fixed inset-0 z-[2000] flex items-center justify-center opacity-0 invisible transition-all duration-300">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-md" id="modal-backdrop"></div>
+    <div class="relative w-[92%] max-w-3xl max-h-[85vh] bg-bg-elevated border border-white/10 rounded-2xl overflow-y-auto transform translate-y-8 scale-95 transition-all duration-300" id="modal-content">
+      <button class="sticky top-4 float-right mr-4 w-9 h-9 border border-white/10 rounded-full bg-bg-card text-text-secondary hover:border-accent-cyan hover:text-accent-cyan flex items-center justify-center text-lg cursor-pointer transition-all z-10" id="modal-close">&times;</button>
+      <div class="p-8" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="relative z-10 py-24 section-fade">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="section-heading"><span class="section-num">04.</span> 影像记录</h2>
+      <p class="text-text-secondary mb-10 -mt-4">科研之外，用镜头记录世界</p>
+
+      <div class="carousel-wrapper relative">
+        <div class="carousel-track" id="carousel-track">
+          <div class="carousel-slide"><img src="picture/1.jpg" alt="摄影作品 1" draggable="false"></div>
+          <div class="carousel-slide"><img src="picture/2.jpg" alt="摄影作品 2" draggable="false"></div>
+          <div class="carousel-slide"><img src="picture/3.jpg" alt="摄影作品 3" draggable="false"></div>
+          <div class="carousel-slide"><img src="picture/4.jpg" alt="摄影作品 4" draggable="false"></div>
+          <div class="carousel-slide"><img src="picture/5.jpg" alt="摄影作品 5" draggable="false"></div>
+          <div class="carousel-slide"><img src="picture/6.jpg" alt="摄影作品 6" draggable="false"></div>
+        </div>
+
+        <button class="carousel-btn carousel-prev" id="carousel-prev" aria-label="上一张">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="carousel-btn carousel-next" id="carousel-next" aria-label="下一张">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="relative z-10 py-24 section-fade text-center">
+    <div class="max-w-2xl mx-auto px-6">
+      <h2 class="section-heading justify-center"><span class="section-num">05.</span> 联系我</h2>
+      <p class="text-text-secondary text-lg mb-12 leading-relaxed">
+        如果你对 <span class="text-accent-cyan">AI4Science</span> 研究感兴趣，或有合作意向<br>欢迎随时与我交流
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="mailto:414424853@qq.com" class="contact-card" aria-label="Email">
+          <svg class="w-8 h-8 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+          <span class="text-sm font-medium">Email</span>
+        </a>
+        <a href="https://github.com/Gawaker" target="_blank" rel="noopener" class="contact-card" aria-label="GitHub">
+          <svg class="w-8 h-8 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span class="text-sm font-medium">GitHub</span>
+        </a>
+        <a href="#" class="contact-card" aria-label="微信">
+          <svg class="w-8 h-8 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05a6.42 6.42 0 01-.246-1.79c0-3.558 3.39-6.451 7.585-6.451.258 0 .507.022.76.042C16.706 4.882 13.075 2.188 8.691 2.188zm-2.6 4.408c-.622 0-1.126-.489-1.126-1.091 0-.603.504-1.092 1.126-1.092s1.126.489 1.126 1.092c0 .602-.504 1.091-1.126 1.091zm5.422 0c-.622 0-1.126-.489-1.126-1.091 0-.603.504-1.092 1.126-1.092s1.126.489 1.126 1.092c0 .602-.504 1.091-1.126 1.091zm5.498 2.638c-3.646 0-6.603 2.509-6.603 5.603 0 3.094 2.957 5.603 6.603 5.603.726 0 1.425-.107 2.083-.299a.67.67 0 01.558.076l1.48.866a.254.254 0 00.13.042.227.227 0 00.226-.23c0-.056-.023-.11-.038-.166l-.303-1.151a.46.46 0 01.166-.517C22.898 18.778 23.84 17.078 23.84 15.159c0-3.094-2.957-5.525-6.829-5.525zm-2.346 3.28c-.483 0-.874-.38-.874-.848 0-.47.391-.849.874-.849s.874.38.874.849c0 .469-.391.848-.874.848zm4.692 0c-.483 0-.874-.38-.874-.848 0-.47.391-.849.874-.849s.874.38.874.849c0 .469-.391.848-.874.848z"/></svg>
+          <span class="text-sm font-medium">微信</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-8 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-text-muted">&copy; 2026 汪辉 &mdash; Built with Tailwind CSS &amp; Passion</p>
+      <a href="#hero" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-text-muted hover:border-accent-cyan hover:text-accent-cyan hover:-translate-y-0.5 transition-all no-underline" aria-label="回到顶部">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
